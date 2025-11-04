@@ -17,9 +17,13 @@ To be able to save snapshots of a folder using Git, **you must first put the fol
 
 You can follow the hands-on practical below to learn how to initialise a repo in a folder.
 
+<div data-cv-toggle="hands-on">
+
 {% call callout() %}
 {{ label('secondary', icon_hands_on + ' HANDS-ON') }} panels contain hands-on activities you can do as you learn Git. If you are new to Git, ==we strongly recommend that you do them yourself== (even if they appear straightforward), as hands-on usage will help you internalise the concepts and operations better.
 {% endcall %}
+
+</div>
 
 {% call show_hands_on_practical("Initialise a git repo in a folder") %}
 
@@ -156,9 +160,13 @@ When you download a Git-Mastery exercise, the output will tell you which directo
 {% endcall %}
 <p/>
 
+<div data-cv-toggle="detour">
+
 {% call callout() %}
 {{ label('warning', icon_detour + ' DETOUR') }} panels contain related directions you can optionally explore. We recommend that you ==only skim them the first time you are going through a tour== (i.e., just to know _what_ each detour covers); you can revisit them later, to deepen your knowledge further, or when you encounter a use case related to the concepts covered by the detour.
 {% endcall %}
+
+</div>
 
 {{ show_detour('undoRepoInit') }}
 

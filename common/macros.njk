@@ -277,36 +277,40 @@
 
 {% macro show_git_tabs_from_text(cli, sourcetree, indent_level='') -%}
 {% if indent_level %}<div class="indented-level{{ indent_level }}">{% endif %}
-<tabs>
-  <tab header="CLI">
+<cv-tabgroup id="tool">
+  <cv-tab id="cli" header="CLI">
 
 {{ cli }}
-  </tab>
-  <tab header="Sourcetree" class="d-print-none">
+  </cv-tab>
+  <cv-tab id="st" header="SourceTree" class="d-print-none">
 
 {{ sourcetree }}
-  </tab>
-</tabs>
+  </cv-tab>
+</cv-tabgroup>
 {% if indent_level %}</div>{% endif %}
 {%- endmacro %}
 <!-- ============================================================ -->
 
 {% macro show_git_tabs(filename_suffix='', indent_level='') -%}
 {% if indent_level %}<div class="indented-level{{ indent_level }}">{% endif %}
-<tabs>
-  <tab header="CLI">
+
+<cv-tabgroup id="tool">
+  <cv-tab id="cli" header="CLI">
     <include src="./cli{{ filename_suffix }}.md" />
-  </tab>
-  <tab header="Sourcetree" class="d-print-none">
+  </cv-tab>
+  <cv-tab id="st" header="SourceTree" class="d-print-none">
     <include src="./sourcetree{{ filename_suffix }}.md" />
-  </tab>
-</tabs>
+  </cv-tab>
+</cv-tabgroup>
+
 {% if indent_level %}</div>{% endif %}
 {%- endmacro %}
+
+
 <!-- ============================================================ -->
 
 {% macro show_prep(title) %}
-<div class="non-printable">
+<div class="non-printable" data-cv-toggle="preparation">
 
 <panel type="dark" header=":fas-gear: PREPARATION: **{{ title }}**" expanded>
 
@@ -321,7 +325,7 @@
 <!-- ============================================================ -->
 
 {% macro show_hands_on_practical(title) %}
-<div class="non-printable">
+<div class="non-printable" data-cv-toggle="hands-on">
 <span style="position: relative; top: 10px; background-color: rgba(255, 0, 0, 0.2);" class="badge rounded-pill text-dark fs-6">{{ icon_hands_on }} HANDS-ON: {{ title }}</span>
 <div class="indented-level1">
 
@@ -359,11 +363,16 @@
 {% set detour = detours[detour_name] %}
 {% set title = detour_title if detour_title else detour.title %}
 {% set path = detour_path if detour_path else (baseUrl + "/" + detour.lesson.path + "/detour-" + detour_name + "-fragment.md") %}
+
+<div data-cv-toggle="detour">
+
 <a id="{{ detour_name }}"/>
 <panel class="non-printable" header="{{ icon_detour }} DETOUR: **{{ title }}**" type="warning" peek>
 
 <include src="{{ path }}" />
 </panel>
+
+</div>
 {% endmacro %}
 <!-- ============================================================ -->
 
@@ -375,12 +384,17 @@ the tour _{{ detour.title }}_ given in the lesson [_{{ detour.lesson.title }}_](
 
 {% macro show_detour_preview(detour_name) %}
 {% set detour = detours[detour_name] %}
+
+<div data-cv-toggle="detour">
+
 <panel class="non-printable" header="{{ icon_detour }} Related DETOUR: **{{ detour.title }}**" type="secondary" expanded>
 
 <include src="{{ baseUrl }}/{{ detour.lesson.path }}/detour-{{ detour_name }}-fragment.md#preview" />
 
 That aspect is covered in {{ show_detour_link(detour_name) }}.
 </panel>
+
+</div>
 {% endmacro %}
 <!-- ============================================================ -->
 
